@@ -100,9 +100,8 @@ class FolderBuilders
 
     protected function getItemsFromDirectory($directory, $namespace): array
     {
-        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory));
         $names = [];
-        foreach ($files as $file) {
+        foreach ($this->findFiles($directory) as $file) {
             if ($file->isDir()) {
                 continue;
             }
@@ -118,7 +117,18 @@ class FolderBuilders
             }
         }
 
+        // Disks list files in different orders, and the first item can be the default value
+        ksort($names, SORT_STRING);
+
         return array_unique($names);
+    }
+
+    /**
+     * @return iterable<\SplFileInfo>
+     */
+    protected function findFiles($directory): iterable
+    {
+        return new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory));
     }
 
     /**

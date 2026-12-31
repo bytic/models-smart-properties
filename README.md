@@ -11,3 +11,18 @@
 [![StyleCI](https://styleci.io/repos/96218443/shield?branch=master)](https://styleci.io/repos/96218443)
 [![Total Downloads](https://img.shields.io/packagist/dt/bytic/models-smart-properties.svg?style=flat-square)](https://packagist.org/packages/bytic/models-smart-properties)
 
+## Order and default value
+
+The values of a property, for example the classes in `Statuses/`, are sorted by the names of their files. A record without a value gets the first one. To choose another order or default, add methods to the records class:
+
+```php
+public function getStatusNames(): array
+{
+    return ['Pending', 'Approved']; // names of the classes, others follow
+}
+
+public function getDefaultStatus(): string
+{
+    return 'pending'; // name of the status
+}
+```
